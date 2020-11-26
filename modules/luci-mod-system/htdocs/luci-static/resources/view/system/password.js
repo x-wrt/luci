@@ -30,6 +30,9 @@ return view.extend({
 
 		o = s.option(widgets.Password, 'pw', _('Password'));
 		o.submitOnEnter = true;
+		o.validate = function(section_id, value) {
+			return /^[\x20-\x7e]*$/.test(value) || _('Invalid');
+		};
 
 		s.option(widgets.PasswordConfirm, 'confirm', _('Confirmation'));
 
