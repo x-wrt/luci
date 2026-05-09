@@ -42,6 +42,10 @@ msgstr "%d 個 SSID已啟用，共 %d 個"
 msgid "%d s ago"
 msgstr "%d 秒前"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:402
+msgid "%s ago"
+msgstr "%s前"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:108
 msgid "15 min: %.2f"
 msgstr "15 分鐘: %.2f"
@@ -53,6 +57,14 @@ msgstr "5 分鐘: %.2f"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:324
 msgid "Active"
 msgstr "活動"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:90
+msgid "Active Users"
+msgstr "活躍用戶"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:402
+msgid "Active now"
+msgstr "剛剛活躍"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:295
 msgid "Architecture"
@@ -104,6 +116,7 @@ msgstr "頻道"
 msgid "Chassis"
 msgstr ""
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:218
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/history.js:56
 msgid "Collecting data..."
 msgstr "收集資料中..."
@@ -121,6 +134,10 @@ msgstr "組件"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:420
 msgid "Connected"
 msgstr "已連線"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:212
+msgid "Connection"
+msgstr "連線方式"
 
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:32
 msgid "DDR"
@@ -148,20 +165,40 @@ msgstr "儀表板"
 msgid "Detail tabs"
 msgstr "詳細資訊分頁"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:211
+msgid "Device Info"
+msgstr "裝置資訊"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:354
 msgid "Devices Connected"
 msgstr "已連線裝置"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:478
+msgid "Disable"
+msgstr "停用"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:477
+msgid "Disabled"
+msgstr "已停用"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:222
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:242
 msgid "Down."
-msgstr "下載."
+msgstr "下載"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:68
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:170
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:179
 msgid "Download"
 msgstr "下載"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:478
+msgid "Enable"
+msgstr "啟用"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:477
+msgid "Enabled"
+msgstr "已啟用"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:348
 msgid "Encryption"
@@ -174,6 +211,22 @@ msgstr "乙太網路"
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:56
 msgid "FMan"
 msgstr "FMan"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:69
+msgid "Failed to allow user."
+msgstr "放行用戶失敗。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:69
+msgid "Failed to allow user: %s"
+msgstr "放行用戶失敗：%s"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:65
+msgid "Failed to block user."
+msgstr "封鎖用戶失敗。"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:65
+msgid "Failed to block user: %s"
+msgstr "封鎖用戶失敗：%s"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:300
 msgid "Firmware Version"
@@ -190,11 +243,11 @@ msgstr "GPU"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:188
 msgid "GatewayV4"
-msgstr "GatewayV4"
+msgstr "IPv4 閘道器"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:234
 msgid "GatewayV6"
-msgstr "GatewayV6"
+msgstr "IPv6 閘道器"
 
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:42
 msgid "GbE"
@@ -264,6 +317,7 @@ msgstr "介面已停用"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:23
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:103
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:316
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:214
 msgid "Internet"
 msgstr "網際網路"
 
@@ -351,6 +405,10 @@ msgstr "沒有使用中的租約"
 msgid "No data received"
 msgstr "未收到資料"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:506
+msgid "No information available"
+msgstr "暫無可用資訊"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/13_temperature.js:283
 msgid "No supported temperature sensors found"
 msgstr "找不到支援的溫度感測器"
@@ -364,7 +422,7 @@ msgstr "沒有已連線的無線用戶端"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:221
 msgid "Noise floor"
-msgstr ""
+msgstr "底噪"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/10_router.js:74
 msgid "Not configured or no address acquired"
@@ -467,7 +525,7 @@ msgstr "部分溫度感測器無法使用"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/layout.js:50
 msgid "Status cards"
-msgstr "狀態卡"
+msgstr "狀態卡片"
 
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:38
 msgid "Storage"
@@ -475,7 +533,7 @@ msgstr "儲存"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:182
 msgid "Swap used"
-msgstr "Swap 使用量"
+msgstr "已用 Swap"
 
 #: modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc:47
 msgid "Switch"
@@ -526,6 +584,10 @@ msgstr "Top Glue"
 msgid "Total"
 msgstr "總計"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:213
+msgid "Traffic (RX / TX)"
+msgstr "傳輸流量 (接收/傳送)"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:162
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:409
 msgid "Transferred"
@@ -565,6 +627,10 @@ msgstr "上線時間"
 msgid "VE"
 msgstr "VE"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:453
+msgid "VPN"
+msgstr "VPN"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:39
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/15_traffic.js:41
 msgid "WAN traffic"
@@ -582,10 +648,19 @@ msgstr "弱"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:458
+msgid "Wired"
+msgstr "有線"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:28
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:37
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:423
 msgid "Wireless"
 msgstr "無線"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:423
+msgid "Wireless Mesh"
+msgstr "無線 Mesh"
 
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:36
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/30_wifi.js:161
@@ -626,6 +701,10 @@ msgstr "用戶端"
 msgid "dBm"
 msgstr "dBm"
 
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:375
+msgid "expired"
+msgstr "已過期"
+
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/12_resources.js:89
 msgid "load %.2f"
 msgstr "負載 %.2f"
@@ -633,6 +712,10 @@ msgstr "負載 %.2f"
 #: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/lib/charts.js:339
 msgid "now"
 msgstr "現在"
+
+#: modules/luci-mod-dashboard/htdocs/luci-static/resources/view/dashboard/include/35_natflow-users.js:373
+msgid "unlimited"
+msgstr "無限制"
 
 #~ msgid "Active leases"
 #~ msgstr "活動的租約"
@@ -651,3 +734,19 @@ msgstr "現在"
 
 #~ msgid "Mac"
 #~ msgstr "Mac"
+
+#~ msgid "Layout"
+#~ msgstr "版面配置"
+
+#~ msgid ""
+#~ "The lists follow the page from top to bottom. What is in a list is shown, "
+#~ "in that order: drag an entry to move it. An empty list shows the defaults."
+#~ msgstr ""
+#~ "清單自上而下與頁面相對應。清單中的項目將依序顯示：拖曳項目可調整順序。留空"
+#~ "則顯示預設項目。"
+
+#~ msgid "Client distribution"
+#~ msgstr "用戶端分佈"
+
+#~ msgid "Client traffic"
+#~ msgstr "用戶端流量"
