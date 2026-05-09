@@ -17,7 +17,7 @@ return baseclass.extend({
 
 	widgets: [
 		{ id: 'dhcp', slot: 'cards', title: _('DHCP Devices'), order: 50, hidden: true },
-		{ id: 'dhcp', slot: 'tabs', title: _('DHCP Devices'), order: 40 }
+		{ id: 'dhcp', slot: 'tabs', title: _('DHCP Devices'), order: 40, hidden: true }
 	],
 
 	available() {
