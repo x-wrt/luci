@@ -22,20 +22,22 @@ return baseclass.extend({
 				label.htmlFor = input.id;
 		}
 
+		const setVisible = (visible) => {
+			password.type = visible ? 'text' : 'password';
+			reveal.textContent = visible ? _('Hide') : _('Show');
+			reveal.setAttribute('aria-pressed', visible);
+		};
+
 		const reveal = E('button', {
 			'type': 'button',
 			'class': 'login-reveal',
 			'aria-label': _('Reveal/hide password'),
 			'aria-controls': password.id,
 			'aria-pressed': 'false',
-			'click': () => {
-				const show = password.type === 'password';
-				password.type = show ? 'text' : 'password';
-				reveal.textContent = show ? _('Hide') : _('Show');
-				reveal.setAttribute('aria-pressed', show);
-			}
+			'click': () => setVisible(password.type === 'password')
 		}, [ _('Show') ]);
 		password.after(reveal);
+		password.form.addEventListener('submit', () => setVisible(false));
 	},
 
 	render(tree) {
