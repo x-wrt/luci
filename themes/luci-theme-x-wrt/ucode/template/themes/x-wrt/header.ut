@@ -16,6 +16,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+	(() => {
+		const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+		const sync = () => { document.documentElement.dataset.darkmode = scheme.matches; };
+		sync();
+		scheme.addEventListener('change', sync);
+	})();
+</script>
 <link rel="stylesheet" media="screen" href="{{ media }}/cascade.css" />
 <link rel="icon" href="{{ media }}/logo.png" sizes="180x180">
 <link rel="icon" href="{{ media }}/logo.svg" sizes="any">
@@ -34,7 +42,8 @@
 </p>
 
 <div id="menubar">
-	<h2 class="navigation"><a id="navigation" name="navigation">{{ _('Navigation') }}</a></h2>
+	<button type="button" id="navigation" class="navigation" aria-controls="mainmenu"
+		aria-expanded="false" aria-label="{{ _('Navigation') }}"></button>
 
 	<span class="hostname">
 	<a class="brand" href="/">
