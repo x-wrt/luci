@@ -4,7 +4,38 @@
 
 return baseclass.extend({
 	__init__() {
+		const password = document.querySelector('#maincontent > form input[name="luci_password"]');
+		if (password) {
+			this.setupLogin(password);
+			return;
+		}
+
 		ui.menu.load().then((tree) => this.render(tree));
+	},
+
+	setupLogin(password) {
+		for (const input of password.form.querySelectorAll('input[name="luci_username"], input[name="luci_password"]')) {
+			const label = input.closest('.cbi-value')?.querySelector('label');
+			input.id ||= input.name;
+			input.autocomplete = input === password ? 'current-password' : 'username';
+			if (label)
+				label.htmlFor = input.id;
+		}
+
+		const reveal = E('button', {
+			'type': 'button',
+			'class': 'login-reveal',
+			'aria-label': _('Reveal/hide password'),
+			'aria-controls': password.id,
+			'aria-pressed': 'false',
+			'click': () => {
+				const show = password.type === 'password';
+				password.type = show ? 'text' : 'password';
+				reveal.textContent = show ? _('Hide') : _('Show');
+				reveal.setAttribute('aria-pressed', show);
+			}
+		}, [ _('Show') ]);
+		password.after(reveal);
 	},
 
 	render(tree) {
@@ -23,86 +54,68 @@ return baseclass.extend({
 				this.renderTabMenu(node, url);
 		}
 
-		const toggleBtn = document.querySelector('#menubar > .navigation') || document.querySelector('#menubar > h2');
-		if (toggleBtn) {
-			toggleBtn.addEventListener('click', ui.createHandlerFn(this, 'handleSidebarToggle'));
-		}
+		const bar = document.querySelector('#mainmenu');
+		const toggle = document.querySelector('#navigation');
+		if (!bar.firstElementChild || !toggle)
+			return;
 
-		// 点击空白处收起菜单
+		const setOpen = (open) => {
+			bar.classList.toggle('active', open);
+			toggle.setAttribute('aria-expanded', open);
+		};
+
+		toggle.addEventListener('click', () => setOpen(!bar.classList.contains('active')));
 		document.addEventListener('click', (ev) => {
-			const bar = document.querySelector('#mainmenu');
-			const btn = document.querySelector('#menubar > .navigation') || document.querySelector('#menubar > h2');
-
-			if (bar && btn && bar.classList.contains('active')) {
-				if (!bar.contains(ev.target) && !btn.contains(ev.target)) {
-					bar.classList.remove('active');
-					btn.classList.remove('active');
-				}
+			if (bar.classList.contains('active') && !bar.contains(ev.target) && !toggle.contains(ev.target))
+				setOpen(false);
+		});
+		document.addEventListener('keydown', (ev) => {
+			if (ev.key === 'Escape' && bar.classList.contains('active') && toggle.offsetWidth) {
+				setOpen(false);
+				toggle.focus();
 			}
 		});
 	},
 
-	// =======================================================
-	// 因为你在上面同步了状态，下面的代码就变得极其简单干净！
-	// =======================================================
 	handleMenuExpand(ev) {
-		const a = ev.target;
-		const ul1 = a.parentNode.parentNode;
-		const ul2 = a.nextElementSibling;
-		const li = a.parentNode;
+		ev.preventDefault();
+		const link = ev.currentTarget;
+		const item = link.parentNode;
+		const open = !item.classList.contains('active');
 
-		if (!ul2) return;
-
-		// 💡 因为页面加载时已经同步，现在只需要简单地检查 active 即可！
-		const isExpanded = li.classList.contains('active');
-
-		// 手风琴效果：收起同级
-		document.querySelectorAll('ul.mainmenu.l1 > li.active').forEach(item => {
-			if (item !== li) {
-				item.classList.remove('active');
-			}
-		});
-
-		// 双向切换
-		if (isExpanded) {
-			li.classList.remove('active');
-		} else {
-			if (ul2.parentNode.offsetLeft + ul2.offsetWidth <= ul1.offsetLeft + ul1.offsetWidth)
-				ul2.classList.add('align-left');
-
-			ul1.classList.add('active');
-			li.classList.add('active');
+		for (const sibling of item.parentNode.querySelectorAll(':scope > li.active > a[aria-expanded]')) {
+			sibling.parentNode.classList.remove('active');
+			sibling.setAttribute('aria-expanded', 'false');
 		}
 
-		a.blur();
-		ev.preventDefault();
-		ev.stopPropagation();
+		item.classList.toggle('active', open);
+		link.setAttribute('aria-expanded', open);
 	},
 
-	renderMainMenu(tree, url, level) {
-		const l = (level || 0) + 1;
-		const ul = E('ul', { 'class': 'mainmenu l%d'.format(l) });
+	renderMainMenu(tree, url, level = 1) {
 		const children = ui.menu.getChildren(tree);
+		if (!children.length)
+			return null;
 
-		if (children.length == 0 || l > 2)
-			return E([]);
+		const ul = E('ul', { 'class': 'mainmenu l%d'.format(level) });
+		const path = L.env.dispatchpath;
 
-		children.forEach(child => {
-			const isActive = (L.env.dispatchpath[l] == child.name);
+		for (const child of children) {
+			const isActive = path[level] === child.name && (level === 1 || path[1] === tree.name);
+			const submenu = level === 1 ? this.renderMainMenu(child, url + '/' + child.name, 2) : null;
 			const activeClass = 'mainmenu-item-%s%s'.format(child.name, isActive ? ' selected active' : '');
 
 			ul.appendChild(E('li', { 'class': activeClass }, [
 				E('a', {
 					'href': L.url(url, child.name),
-					'click': (l == 1) ? ui.createHandlerFn(this, 'handleMenuExpand') : ''
-				}, [
-					_(child.title)
-				]),
-				this.renderMainMenu(child, url + '/' + child.name, l)
+					'click': submenu ? this.handleMenuExpand : null,
+					'aria-expanded': submenu ? isActive : null
+				}, [ _(child.title) ]),
+				submenu
 			]));
-		});
+		}
 
-		if (l == 1)
+		if (level === 1)
 			document.querySelector('#mainmenu').appendChild(E('div', [ ul ]));
 
 		return ul;
@@ -166,19 +179,5 @@ return baseclass.extend({
 			container.appendChild(this.renderTabMenu(activeNode, url + '/' + activeNode.name, l));
 
 		return ul;
-	},
-
-	handleSidebarToggle(ev) {
-		const btn = ev.currentTarget;
-		const bar = document.querySelector('#mainmenu');
-
-		if (btn.classList.contains('active')) {
-			btn.classList.remove('active');
-			bar.classList.remove('active');
-		}
-		else {
-			btn.classList.add('active');
-			bar.classList.add('active');
-		}
 	}
 });
