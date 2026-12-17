@@ -2598,6 +2598,8 @@ form:has(input[name="luci_password"]) .cbi-value {
 	background: none;
 }
 
+form:has(input[name="luci_password"]) .cbi-value:hover { background: none; }
+
 form:has(input[name="luci_password"]) .cbi-value-title {
 	display: block;
 	padding: 0 0 .5rem !important;
@@ -2629,6 +2631,10 @@ form .cbi-value-field:has(> input[name="luci_password"]) {
 
 form input[name="luci_password"]:has(+ .login-reveal) {
 	border-radius: .25em 0 0 .25em;
+}
+
+form input[name="luci_password"]:has(+ .login-reveal):focus,
+.login-reveal:focus-visible {
 	z-index: 1;
 }
 
