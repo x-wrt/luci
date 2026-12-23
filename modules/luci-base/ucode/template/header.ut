@@ -20,6 +20,7 @@
 		pollinterval   : +config.main.pollinterval || 5,
 		ubuspath       : config.main.ubuspath || '/ubus/',
 		sessionid      : ctx.authsession,
+		authuser       : ctx.authuser,
 		token          : ctx.authtoken,
 		nodespec       : dispatched,
 		apply_rollback : max(+config.apply.rollback ||  90, 90),

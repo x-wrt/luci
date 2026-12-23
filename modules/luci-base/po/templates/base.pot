@@ -2370,6 +2370,10 @@ msgid ""
 "indicator to apply them."
 msgstr ""
 
+#: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:28
+msgid "Changes the administrator password for accessing the device"
+msgstr ""
+
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:92
 msgid "Changes the password for accessing the device as (rpcd) user"
 msgstr ""
@@ -9728,6 +9732,10 @@ msgstr ""
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:148
 msgid "Password2"
+msgstr ""
+
+#: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1620
+msgid "Passwords do not match."
 msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:279
