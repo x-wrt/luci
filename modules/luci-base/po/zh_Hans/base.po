@@ -2456,6 +2456,10 @@ msgid ""
 "indicator to apply them."
 msgstr "更改已就绪。使用“保存并应用”或“未保存的更改”指示符来应用它们。"
 
+#: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:28
+msgid "Changes the administrator password for accessing the device"
+msgstr "修改当前管理员账号的登录密码。"
+
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:92
 msgid "Changes the password for accessing the device as (rpcd) user"
 msgstr "更改以（ rpcd） 用户身份访问该设备的密码"
@@ -10009,6 +10013,10 @@ msgstr "密码强度"
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:148
 msgid "Password2"
 msgstr "密码 2"
+
+#: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:1620
+msgid "Passwords do not match."
+msgstr "两次输入的密码不一致。"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/repokeys.js:279
 msgid ""

@@ -6,6 +6,8 @@
 'require rpc';
 'require tools.widgets as widgets';
 
+const username = L.env.authuser;
+
 var formData = {
 	password: {
 		pw: null,
@@ -24,9 +26,12 @@ return view.extend({
 		var m, s, o;
 
 		m = new form.JSONMap(formData, _('Router Password'), _('Changes the administrator password for accessing the device'));
-		m.readonly = !L.hasViewPermission();
+		m.readonly = !L.hasViewPermission() || !username;
 
 		s = m.section(form.NamedSection, 'password', 'password');
+
+		o = s.option(form.DummyValue, 'username', _('Username'));
+		o.default = username;
 
 		o = s.option(widgets.Password, 'pw', _('Password'));
 		o.submitOnEnter = true;
@@ -42,11 +47,14 @@ return view.extend({
 	handleSave: function() {
 		var map = document.querySelector('.cbi-map');
 
+		// Let blur validation finish before Enter triggers a form redraw.
+		map.querySelector('input:focus')?.blur();
+
 		return dom.callClassMethod(map, 'save').then(function() {
-			if (formData.password.pw == null || formData.password.pw.length == 0)
+			if (!username || !formData.password.pw)
 				return;
 
-			return callSetPassword('root', formData.password.pw).then(function(success) {
+			return callSetPassword(username, formData.password.pw).then(function(success) {
 				if (success)
 					ui.addNotification(null, E('p', _('The system password has been successfully changed.')), 'info');
 				else
