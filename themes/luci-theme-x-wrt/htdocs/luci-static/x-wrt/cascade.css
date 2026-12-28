@@ -858,6 +858,11 @@ p > a { text-decoration: underline; }
 
 .alert-message + .alert-message { margin: -.5em 0 1em 0; }
 
+.alert-message pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
 .alert-message.info,
 .alert-message.warning { color: var(--secondary-bright-color); background: var(--warning-color); }
 .alert-message.danger  { color: var(--secondary-bright-color); background: var(--danger-color); }
