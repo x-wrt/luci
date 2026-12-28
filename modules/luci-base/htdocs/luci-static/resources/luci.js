@@ -2701,7 +2701,10 @@
 					}, _('Log in…')))
 			]);
 
-			LuCI.prototype.raise('SessionError', 'Login session is expired');
+			const err = new Error('Login session is expired');
+			err.name = 'SessionError';
+			err.reported = true; // The modal already reports this error.
+			LuCI.prototype.raise(err);
 		},
 
 		/* private */
